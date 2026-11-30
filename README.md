@@ -1,46 +1,82 @@
-# Repo Refactor (`repo-refactor`)
+# 🔧 Repo Refactor — Safe Surgical Refactoring for Medium & Large Codebases (`repo-refactor` v1.0.0)
 
-> **Safe, Surgical Refactoring Protocol for Medium-to-Large Codebases** — powered by Risk Waves (`W0`–`W3`), Blast Radius analysis, Characterization Tests (*Michael Feathers*), Strangler Fig (*Martin Fowler*), and explicit **Green / Yellow / Red Autonomy Boundaries**.
+> 🇺🇸 **English** | [🇧🇷 Leia em Português](./README.pt-BR.md)
 
----
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Version: 1.0.0](https://img.shields.io/badge/Version-1.0.0-cyan.svg)](./package.json)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-emerald.svg)](#)
+[![On-Demand Invocation](https://img.shields.io/badge/Trigger-Explicit_Only-amber.svg)](./SKILL.md)
+[![4-Skill Ecosystem](https://img.shields.io/badge/Ecosystem-architect_%2B_builder_%2B_visualizer_%2B_refactor-purple.svg)](https://github.com/Leo-Cavalli/repo-visualizer)
 
-## Why `repo-refactor`?
-
-Asking an AI agent to *"fix all 80 warnings in this repo"* causes cascading import failures, broken edge cases in working legacy code, and massive unreviewable diffs.
-
-`repo-refactor` separates **deterministic planning (0 LLM tokens)** from **atomic micro-batch execution**:
-
-1. **Immutable Baseline:** requires clean `git status`, isolated `refactor/<scope>` branch, and green `typecheck` + `test` before touching line 1.
-2. **Risk Waves (`W0` → `W3`):**
-   - `W0` — Hygiene & `@arch` metadata / `.env.example` (zero runtime impact)
-   - `W1` — Containment, Layer Violations (C3) & `.arch-fitness.json` Fitness Rules
-   - `W2` — Structural Decomposition (God Files >300 lines, duplication, UI reuse)
-   - `W3` — Deep OOP Design (encapsulation, high coupling `outDegree > 8`, Ousterhout Deletion Test)
-3. **Characterization Tests First:** if a target file has no automated test coverage, the AI **must** lock current observable behavior with a characterization test before editing internal structure.
-4. **Autonomy Matrix:**
-   - **GREEN (Autonomous):** mechanical refactors preserving 100% of public exports with green tests.
-   - **YELLOW (Propose Plan First):** high blast radius (`inDegree >= 8`), missing tests, or Wave 3 OOP changes.
-   - **RED (Hard Stop — Human Approval Required):** DB schemas/migrations, public API contract changes, dead-code deletion (dynamic/webhook false positives), or suspected "bugs disguised as behavior".
+**Refactor messy-but-working legacy or AI-generated code without breaking production.**  
+`repo-refactor` is a **zero-dependency Open Source Skill** for AI Agents (`disable-model-invocation: true` — triggered **only** when explicitly requested). It turns static audit findings (`repo-visualizer`, `repo-architect`, or manual tech-debt lists) into **atomic, risk-ordered micro-batches** grounded in **Characterization Tests** (*Michael Feathers*), **Strangler Fig** (*Martin Fowler*), **Blast Radius analysis**, and explicit **Green / Yellow / Red Autonomy Boundaries**.
 
 ---
 
-## Quick Start
+## 💡 Why `repo-refactor`?
 
+Pasting 80 lint/audit warnings into an LLM and saying *"fix everything"* leads to cascading broken imports, silent behavior regressions, and unreviewable diffs.
+
+`repo-refactor` splits refactoring into **deterministic planning (0 LLM tokens)** and **guarded micro-batch execution**:
+
+1. **Immutable Baseline Gate:** requires clean `git status`, isolated `refactor/<scope>` branch, and green `typecheck` + `test` before touching line 1.
+2. **4 Risk Waves (`W0` → `W3`):**
+   - **`W0` — Hygiene & Semantics:** `@arch` drift/coverage, `.env.example` (zero runtime impact).
+   - **`W1` — Containment & Layers:** `.arch-fitness.json` errors, scattered `process.env`, Tier 1 Screen → DB violations.
+   - **`W2` — Structural Decomposition:** God Files (>300 lines), duplicated logic, UI reuse.
+   - **`W3` — Deep OOP Design:** encapsulation (`public` → `private`), high coupling (`outDegree > 8`), Ousterhout Deletion Test.
+3. **Characterization Tests First:** if a target file has no automated test coverage, the AI is **forbidden** from refactoring directly — it must first lock current observable behavior with a characterization test.
+4. **4-Key Gate per Micro-Batch:** `typecheck` + `test` + `check_arch_rules` + `git diff --stat` after every single batch, with automatic rollback on failure.
+5. **Autonomy Matrix:**
+   - **🟢 GREEN (Autonomous):** mechanical refactors preserving 100% of public exports with green tests.
+   - **🟡 YELLOW (Propose Plan First):** high blast radius (`inDegree >= 8`), missing tests, or Wave 3 OOP redesigns.
+   - **🔴 RED (Hard Stop — Human Approval Mandatory):** DB schemas/migrations, public API contracts, dead-code deletion (prevents false positives on dynamic/prop-passed components), or suspected **"bugs disguised as behavior"**.
+
+---
+
+## 🚀 Installation
+
+### Option 1: Via `npx skills` (Recommended)
 ```bash
-# Dry-run summary (0 LLM tokens, no files modified)
-node ./scripts/build_refactor_manifest.cjs /path/to/repo --dry-run
+npx skills add Leo-Cavalli/repo-refactor
+```
 
-# Filter by wave
-node ./scripts/build_refactor_manifest.cjs /path/to/repo --dry-run --wave 2
+### Option 2: Via `git clone`
+```bash
+# Google Antigravity / Cursor / Windsurf / standard .agents
+git clone https://github.com/Leo-Cavalli/repo-refactor.git ~/.agents/skills/repo-refactor
 
-# Generate a ready-to-paste LLM prompt for a specific micro-batch
-node ./scripts/build_refactor_manifest.cjs /path/to/repo --dry-run --prompt W2-01
+# Gemini CLI
+git clone https://github.com/Leo-Cavalli/repo-refactor.git ~/.gemini/skills/repo-refactor
 ```
 
 ---
 
-## Works Standalone or with the Full 4-Skill Ecosystem
-- **`repo-architect`** — Preventive Clean Architecture, Deep Modules & `.arch-fitness.json`
-- **`repo-builder`** — Lightweight write-time `@arch:*` annotations
-- **`repo-visualizer`** — Interactive C4/DER/UML/arc42 Dashboard + standalone LLM Prompt Builder
-- **`repo-refactor`** — On-demand surgical refactoring (`disable-model-invocation: true`)
+## 💻 CLI Usage (0 LLM Tokens)
+
+```bash
+# Dry-run summary across all waves (no files modified)
+node ~/.agents/skills/repo-refactor/scripts/build_refactor_manifest.cjs /path/to/repo --dry-run
+
+# Filter by a single Risk Wave (0, 1, 2, or 3)
+node ~/.agents/skills/repo-refactor/scripts/build_refactor_manifest.cjs /path/to/repo --dry-run --wave 2
+
+# Output a ready-to-paste LLM prompt for one specific micro-batch
+node ~/.agents/skills/repo-refactor/scripts/build_refactor_manifest.cjs /path/to/repo --dry-run --prompt W3-02
+```
+
+---
+
+## 🤝 The 4-Skill Ecosystem
+
+Works standalone or automatically merges findings from its companion skills:
+1. **[`repo-architect`](https://github.com/Leo-Cavalli/repo-architect)** — Preventive Clean Architecture, Deep Modules & `.arch-fitness.json`
+2. **[`repo-builder`](https://github.com/Leo-Cavalli/repo-builder)** — Write-time `@arch:*` annotations
+3. **[`repo-visualizer`](https://github.com/Leo-Cavalli/repo-visualizer)** — Bilingual C4/ERD/UML/arc42 Dashboard + standalone LLM Prompt Builder
+4. **`repo-refactor`** — On-demand surgical safe refactoring
+
+---
+
+## 📄 License
+
+Distributed under the **MIT License**. See [LICENSE](./LICENSE).
