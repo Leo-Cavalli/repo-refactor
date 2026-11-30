@@ -1,0 +1,27 @@
+{
+  "name": "repo-refactor-skill",
+  "version": "1.0.0",
+  "description": "Surgical Safe Refactoring Skill for AI Agents: Risk Waves (W0-W3), Blast Radius, Characterization Tests (Michael Feathers), Strangler Fig (Martin Fowler), and Green/Yellow/Red Autonomy Boundaries.",
+  "license": "MIT",
+  "bin": {
+    "repo-refactor-manifest": "./scripts/build_refactor_manifest.cjs"
+  },
+  "scripts": {
+    "manifest": "node ./scripts/build_refactor_manifest.cjs"
+  },
+  "keywords": [
+    "ai-skill",
+    "agent-skills",
+    "gemini-cli",
+    "antigravity",
+    "claude-code",
+    "refactoring",
+    "legacy-code",
+    "strangler-fig",
+    "characterization-tests",
+    "clean-architecture"
+  ],
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
