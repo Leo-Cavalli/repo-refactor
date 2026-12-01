@@ -23,7 +23,7 @@ Antes de editar **qualquer** linha de código-fonte:
 
 ## 2. Geração do Manifesto Determinístico (0 Tokens de LLM)
 
-Execute o script local da skill para consolidar os apontamentos (cruzando `.arch-visualizer/arch-data.json` + `.arch-visualizer/refactor-manifest.json` + `repo-architect/scripts/check_arch_rules.cjs` quando presentes):
+Execute o script local da skill para consolidar os apontamentos (cruzando `.arch-visualizer/arch-data.json` + `.arch-visualizer/refactor-manifest.json` + `repo-architect/scripts/check_arch_rules.cjs` + `.arch-security/security-manifest.json` quando presentes):
 
 ```bash
 node "<diretorio-da-skill>/repo-refactor/scripts/build_refactor_manifest.cjs" "<caminho-do-repositorio>"

@@ -1,15 +1,15 @@
-# 🔧 Repo Refactor — Safe Surgical Refactoring for Medium & Large Codebases (`repo-refactor` v1.0.0)
+# 🔧 Repo Refactor — Safe Surgical Refactoring for Medium & Large Codebases (`repo-refactor` v1.1.0)
 
 > 🇺🇸 **English** | [🇧🇷 Leia em Português](./README.pt-BR.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Version: 1.0.0](https://img.shields.io/badge/Version-1.0.0-cyan.svg)](./package.json)
+[![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-cyan.svg)](./package.json)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-emerald.svg)](#)
 [![On-Demand Invocation](https://img.shields.io/badge/Trigger-Explicit_Only-amber.svg)](./SKILL.md)
-[![4-Skill Ecosystem](https://img.shields.io/badge/Ecosystem-architect_%2B_builder_%2B_visualizer_%2B_refactor-purple.svg)](https://github.com/Leo-Cavalli/repo-visualizer)
+[![5-Skill Ecosystem](https://img.shields.io/badge/Ecosystem-architect_%2B_builder_%2B_visualizer_%2B_refactor_%2B_security-purple.svg)](https://github.com/Leo-Cavalli/repo-visualizer)
 
 **Refactor messy-but-working legacy or AI-generated code without breaking production.**  
-`repo-refactor` is a **zero-dependency Open Source Skill** for AI Agents (`disable-model-invocation: true` — triggered **only** when explicitly requested). It turns static audit findings (`repo-visualizer`, `repo-architect`, or manual tech-debt lists) into **atomic, risk-ordered micro-batches** grounded in **Characterization Tests** (*Michael Feathers*), **Strangler Fig** (*Martin Fowler*), **Blast Radius analysis**, and explicit **Green / Yellow / Red Autonomy Boundaries**.
+`repo-refactor` is a **zero-dependency Open Source Skill** for AI Agents (`disable-model-invocation: true` — triggered **only** when explicitly requested). It turns static audit findings (`repo-visualizer`, `repo-architect`, `repo-security`, or manual tech-debt lists) into **atomic, risk-ordered micro-batches** grounded in **Characterization Tests** (*Michael Feathers*), **Strangler Fig** (*Martin Fowler*), **Blast Radius analysis**, and explicit **Green / Yellow / Red Autonomy Boundaries**.
 
 ---
 
@@ -22,7 +22,7 @@ Pasting 80 lint/audit warnings into an LLM and saying *"fix everything"* leads t
 1. **Immutable Baseline Gate:** requires clean `git status`, isolated `refactor/<scope>` branch, and green `typecheck` + `test` before touching line 1.
 2. **4 Risk Waves (`W0` → `W3`):**
    - **`W0` — Hygiene & Semantics:** `@arch` drift/coverage, `.env.example` (zero runtime impact).
-   - **`W1` — Containment & Layers:** `.arch-fitness.json` errors, scattered `process.env`, Tier 1 Screen → DB violations.
+   - **`W1` — Containment, Layers & Security (`v1.1.0`):** `.arch-fitness.json` errors, `.arch-security/security-manifest.json` (`P0`/`P1` findings from `repo-security`), scattered `process.env`, Tier 1 Screen → DB violations.
    - **`W2` — Structural Decomposition:** God Files (>300 lines), duplicated logic, UI reuse.
    - **`W3` — Deep OOP Design:** encapsulation (`public` → `private`), high coupling (`outDegree > 8`), Ousterhout Deletion Test.
 3. **Characterization Tests First:** if a target file has no automated test coverage, the AI is **forbidden** from refactoring directly — it must first lock current observable behavior with a characterization test.
@@ -67,13 +67,14 @@ node ~/.agents/skills/repo-refactor/scripts/build_refactor_manifest.cjs /path/to
 
 ---
 
-## 🤝 The 4-Skill Ecosystem
+## 🤝 The 5-Skill Ecosystem
 
 Works standalone or automatically merges findings from its companion skills:
-1. **[`repo-architect`](https://github.com/Leo-Cavalli/repo-architect)** — Preventive Clean Architecture, Deep Modules & `.arch-fitness.json`
+1. **[`repo-architect`](https://github.com/Leo-Cavalli/repo-architect)** — Preventive Clean Architecture, Deep Modules, `.arch-fitness.json`, `i18n` & `Security by Design`
 2. **[`repo-builder`](https://github.com/Leo-Cavalli/repo-builder)** — Write-time `@arch:*` annotations
 3. **[`repo-visualizer`](https://github.com/Leo-Cavalli/repo-visualizer)** — Bilingual C4/ERD/UML/arc42 Dashboard + standalone LLM Prompt Builder
 4. **`repo-refactor`** — On-demand surgical safe refactoring
+5. **[`repo-security`](https://github.com/Leo-Cavalli/repo-security)** — On-demand OWASP/LLM/Supply-Chain auditor (feeds `security-manifest.json` optionally into Wave 1)
 
 ---
 

@@ -210,6 +210,27 @@ function collectSources(absRepo) {
     }
   }
 
+  const secManifestPath = path.join(absRepo, '.arch-security', 'security-manifest.json');
+  if (fs.existsSync(secManifestPath)) {
+    try {
+      const sec = JSON.parse(fs.readFileSync(secManifestPath, 'utf8'));
+      const secList = Array.isArray(sec.findings) ? sec.findings : [];
+      activeSources.push('repo-security (security-manifest.json)');
+      for (const sf of secList) {
+        archFindings.push({
+          axis: 'structural',
+          severity: sf.severity === 'P0' || sf.severity === 'P1' ? 'error' : 'warning',
+          category: `Security (${sf.category || sf.owaspRef || 'OWASP'})`,
+          target: path.basename(sf.file || ''),
+          file: sf.file,
+          line: sf.line || 1,
+          message: `[${sf.severity}] ${sf.message}${sf.remediation ? ` -> ${sf.remediation}` : ''}`,
+          sourceTool: 'repo-security'
+        });
+      }
+    } catch (e) {}
+  }
+
   return { repoData, archFindings, activeSources };
 }
 
