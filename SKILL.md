@@ -32,7 +32,8 @@ node "<diretorio-da-skill>/repo-refactor/scripts/build_refactor_manifest.cjs" "<
 Opções úteis:
 - `--wave 0|1|2|3` — filtra a saída apenas para uma onda específica;
 - `--prompt <batchId>` — imprime o prompt pronto de um micro-lote específico (ex.: `--prompt W2-01`);
-- `--dry-run` — apenas exibe o plano e o placar de risco sem gravar arquivo.
+- `--dry-run` — apenas exibe o plano e o placar de risco sem gravar arquivo;
+- `--diff-walkthrough` — (opt-in, 0 tokens) cruza `git status` com `arch-data.json` e exibe resumo pré-commit das camadas tocadas, arquivos sensíveis, Blast Radius máximo e Score de Risco (1–5).
 
 O script classifica cada micro-lote automaticamente em:
 - **Onda (`W0`–`W3`)**: ordem crescente de risco arquitetural;

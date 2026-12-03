@@ -1,9 +1,9 @@
-# 🔧 Repo Refactor — Refatoração Cirúrgica Segura para Projetos Médios e Grandes (`repo-refactor` v1.1.0)
+# 🔧 Repo Refactor — Refatoração Cirúrgica Segura para Projetos Médios e Grandes (`repo-refactor` v1.2.0)
 
 > [🇺🇸 Read in English](./README.md) | 🇧🇷 **Português (BR)**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-cyan.svg)](./package.json)
+[![Version: 1.2.0](https://img.shields.io/badge/Version-1.2.0-cyan.svg)](./package.json)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-emerald.svg)](#)
 [![Sob Demanda](https://img.shields.io/badge/Trigger-Sob_Demanda-amber.svg)](./SKILL.md)
 [![Ecossistema 5 Skills](https://img.shields.io/badge/Ecosystem-architect_%2B_builder_%2B_visualizer_%2B_refactor_%2B_security-purple.svg)](https://github.com/Leo-Cavalli/repo-visualizer)
@@ -57,6 +57,9 @@ node ~/.agents/skills/repo-refactor/scripts/build_refactor_manifest.cjs /caminho
 
 # Gerar prompt pronto de um micro-lote específico
 node ~/.agents/skills/repo-refactor/scripts/build_refactor_manifest.cjs /caminho/do/repo --dry-run --prompt W3-02
+
+# Walkthrough Pré-Commit + Score de Risco (1-5) com 0 tokens de LLM (opt-in — v1.2.0)
+node ~/.agents/skills/repo-refactor/scripts/build_refactor_manifest.cjs /caminho/do/repo --diff-walkthrough
 ```
 
 ---

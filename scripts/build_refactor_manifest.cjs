@@ -12,6 +12,79 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
+
+function getGitChangedFiles(absRepo) {
+  try {
+    const out = execFileSync('git', ['status', '--porcelain'], {
+      cwd: absRepo,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    });
+    const list = [];
+    for (const line of out.split(/\r?\n/)) {
+      if (!line.trim()) continue;
+      let filePart = line.slice(3).trim();
+      if (filePart.includes(' -> ')) filePart = filePart.split(' -> ').pop().trim();
+      filePart = filePart.replace(/^"|"$/g, '').replace(/\\/g, '/');
+      if (filePart) list.push(filePart);
+    }
+    return list;
+  } catch {
+    return [];
+  }
+}
+
+function buildDiffWalkthrough(absRepo, repoData) {
+  const changed = getGitChangedFiles(absRepo);
+  const nodes = (repoData && Array.isArray(repoData.nodes)) ? repoData.nodes : [];
+  const edges = (repoData && Array.isArray(repoData.edges)) ? repoData.edges : [];
+  const inDegreeByFile = new Map();
+  const nodeFileById = new Map();
+  for (const n of nodes) {
+    const nf = String(n.file || '').replace(/\\/g, '/').replace(/^\.\//, '');
+    if (n.id && nf) nodeFileById.set(n.id, nf);
+  }
+  for (const e of edges) {
+    const targetFile = nodeFileById.get(e.to || e.target);
+    if (targetFile) inDegreeByFile.set(targetFile, (inDegreeByFile.get(targetFile) || 0) + 1);
+  }
+
+  const sensitiveRe = /(auth|billing|webhook|middleware|security|crypto|db\/schema|drizzle|prisma|next\.config)/i;
+  const tiers = new Set();
+  const containers = new Set();
+  let maxBlast = 0;
+  const sensitiveTouched = [];
+
+  const fileDetails = changed.map((rel) => {
+    const matchedNodes = nodes.filter((n) => String(n.file || '').replace(/\\/g, '/').replace(/^\.\//, '') === rel);
+    for (const n of matchedNodes) {
+      if (n.tier) tiers.add(`Tier ${n.tier}`);
+      if (n.container) containers.add(n.container);
+    }
+    const blast = inDegreeByFile.get(rel) || 0;
+    if (blast > maxBlast) maxBlast = blast;
+    const isSensitive = sensitiveRe.test(rel);
+    if (isSensitive) sensitiveTouched.push(rel);
+    return { file: rel, blastRadius: blast, sensitive: isSensitive, elements: matchedNodes.length };
+  });
+
+  let riskScore = 1;
+  if (changed.length >= 15 || maxBlast >= 10 || sensitiveTouched.length >= 3) riskScore = 5;
+  else if (changed.length >= 8 || maxBlast >= 6 || sensitiveTouched.length >= 2) riskScore = 4;
+  else if (changed.length >= 4 || maxBlast >= 3 || sensitiveTouched.length >= 1) riskScore = 3;
+  else if (changed.length >= 1) riskScore = 2;
+
+  return {
+    changedCount: changed.length,
+    riskScore,
+    maxBlastRadius: maxBlast,
+    touchedTiers: Array.from(tiers).sort(),
+    touchedContainers: Array.from(containers).sort(),
+    sensitiveFiles: sensitiveTouched,
+    files: fileDetails
+  };
+}
 
 function tryLoadPromptBuilder() {
   const candidates = [
@@ -162,11 +235,12 @@ function createFallbackBuilder() {
 }
 
 function parseCliArgs(argv) {
-  const opts = { target: process.cwd(), dryRun: false, json: false, wave: null, promptBatchId: null };
+  const opts = { target: process.cwd(), dryRun: false, json: false, diffWalkthrough: false, wave: null, promptBatchId: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dry-run') opts.dryRun = true;
     else if (a === '--json') opts.json = true;
+    else if (a === '--diff-walkthrough') opts.diffWalkthrough = true;
     else if (a === '--wave' && argv[i + 1] !== undefined) opts.wave = Number(argv[++i]);
     else if (a === '--prompt' && argv[i + 1] !== undefined) opts.promptBatchId = String(argv[++i]).toUpperCase();
     else if (!a.startsWith('--')) opts.target = a;
@@ -278,8 +352,31 @@ function main() {
 
   const builder = tryLoadPromptBuilder() || createFallbackBuilder();
   const { repoData, archFindings, activeSources } = collectSources(absRepo);
+
+  if (opts.diffWalkthrough) {
+    const wt = buildDiffWalkthrough(absRepo, repoData);
+    if (opts.json) {
+      console.log(JSON.stringify(wt, null, 2));
+      return;
+    }
+    console.log(`\n🔎 [repo-refactor v1.2.0] Pre-Commit Diff Walkthrough (0 LLM Tokens)`);
+    console.log(`📂 Repositório: ${absRepo}`);
+    console.log(`📊 Arquivos alterados: ${wt.changedCount} | Score de Risco: ${wt.riskScore}/5 | Max Blast Radius: ${wt.maxBlastRadius}`);
+    if (wt.touchedTiers.length > 0) console.log(`📐 Camadas tocadas: ${wt.touchedTiers.join(', ')}`);
+    if (wt.sensitiveFiles.length > 0) console.log(`🛡️  Arquivos sensíveis: ${wt.sensitiveFiles.join(', ')}`);
+    console.log('');
+    if (wt.files.length === 0) {
+      console.log('   ✅ Working tree limpo (nenhum arquivo alterado no git).');
+    } else {
+      for (const f of wt.files) {
+        console.log(`   - ${f.file} (Blast: ${f.blastRadius}${f.sensitive ? ' · SENSITIVE' : ''})`);
+      }
+    }
+    return;
+  }
+
   const manifest = builder.buildRefactorManifest(repoData, archFindings);
-  manifest.generator = 'repo-refactor v1.0.0';
+  manifest.generator = 'repo-refactor v1.2.0';
   manifest.sources = activeSources;
 
   if (!opts.dryRun) {
