@@ -1,15 +1,15 @@
-# 🔧 Repo Refactor — Safe Surgical Refactoring for Medium & Large Codebases (`repo-refactor` v1.2.0)
+# 🔧 Repo Refactor — Safe Surgical Refactoring for Medium & Large Codebases (`repo-refactor` v1.2.1)
 
 > 🇺🇸 **English** | [🇧🇷 Leia em Português](./README.pt-BR.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Version: 1.2.0](https://img.shields.io/badge/Version-1.2.0-cyan.svg)](./package.json)
+[![Version: 1.2.1](https://img.shields.io/badge/Version-1.2.1-cyan.svg)](./package.json)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-emerald.svg)](#)
 [![On-Demand Invocation](https://img.shields.io/badge/Trigger-Explicit_Only-amber.svg)](./SKILL.md)
 [![5-Skill Ecosystem](https://img.shields.io/badge/Ecosystem-architect_%2B_builder_%2B_visualizer_%2B_refactor_%2B_security-purple.svg)](https://github.com/Leo-Cavalli/repo-visualizer)
 
 **Refactor messy-but-working legacy or AI-generated code without breaking production.**  
-`repo-refactor` is a **zero-dependency Open Source Skill** for AI Agents (`disable-model-invocation: true` — triggered **only** when explicitly requested). It turns static audit findings (`repo-visualizer`, `repo-architect`, `repo-security`, or manual tech-debt lists) into **atomic, risk-ordered micro-batches** grounded in **Characterization Tests** (*Michael Feathers*), **Strangler Fig** (*Martin Fowler*), **Blast Radius analysis**, and explicit **Green / Yellow / Red Autonomy Boundaries**.
+`repo-refactor` is a **zero-dependency Open Source Skill** for AI Agents (strictly on-demand — loaded **only** when explicitly requested in chat). It turns static audit findings (`repo-visualizer`, `repo-architect`, `repo-security`, or manual tech-debt lists) into **atomic, risk-ordered micro-batches** grounded in **Characterization Tests** (*Michael Feathers*), **Strangler Fig** (*Martin Fowler*), **Blast Radius analysis**, and explicit **Green / Yellow / Red Autonomy Boundaries**.
 
 ---
 

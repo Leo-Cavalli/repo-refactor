@@ -1,6 +1,6 @@
 {
   "name": "repo-refactor-skill",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Surgical Safe Refactoring Skill for AI Agents: Risk Waves (W0-W3), Blast Radius, Characterization Tests (Michael Feathers), Strangler Fig (Martin Fowler), and Green/Yellow/Red Autonomy Boundaries.",
   "license": "MIT",
   "bin": {

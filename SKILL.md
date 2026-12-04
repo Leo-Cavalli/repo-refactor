@@ -1,14 +1,13 @@
 ---
 name: repo-refactor
-description: Protocolo cirúrgico de refatoração segura em média e grande escala baseado em Ondas de Risco (W0-W3), Testes de Caracterização (Michael Feathers), Strangler Fig (Martin Fowler), Raio de Explosão (Blast Radius) e Fronteiras de Autonomia (Verde/Amarela/Vermelha). Consome refactor-manifest.json gerado pelo repo-visualizer e/ou auditoria Dual-Axis do repo-architect, sem depender obrigatoriamente de nenhum deles.
-disable-model-invocation: true
+description: ON-DEMAND ONLY (load ONLY when the user explicitly requests structural refactoring or mentions repo-refactor). Protocolo cirúrgico de refatoração segura em Ondas de Risco (W0-W3), Testes de Caracterização (Feathers), Strangler Fig (Fowler), Blast Radius e Fronteiras de Autonomia (Verde/Amarela/Vermelha).
 ---
 
 # Repo Refactor — Refatoração Cirúrgica Segura em Média e Grande Escala
 
-Esta skill transforma apontamentos de auditoria estática (`repo-visualizer`, `repo-architect` ou uma lista manual de dívida técnica) em **micro-lotes atômicos e verificáveis**, evitando que a IA quebre código que "estava feio, mas funcionava para o usuário final".
+Esta skill transforma apontamentos de auditoria estática (`repo-visualizer`, `repo-architect`, `repo-security` ou uma lista manual de dívida técnica) em **micro-lotes atômicos e verificáveis**, evitando que a IA quebre código que "estava feio, mas funcionava para o usuário final".
 
-> **Por que `disable-model-invocation: true`?** Refatorações estruturais em massa só devem ocorrer quando o desenvolvedor aciona explicitamente esta skill — nunca de forma oportunista no meio de uma feature comum.
+> **Regra Estrita de Acionamento Sob Demanda:** Refatorações estruturais em massa só devem ocorrer quando o desenvolvedor aciona explicitamente esta skill no chat — nunca de forma oportunista no meio de uma feature comum.
 
 ---
 
